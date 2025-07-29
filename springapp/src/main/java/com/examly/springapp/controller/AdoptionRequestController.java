@@ -2,7 +2,8 @@
 package com.examly.springapp.controller;
 
 import com.examly.springapp.model.AdoptionRequest;
-import com.examly.springapp.service.AdoptionRequestService;
+import com.examly.springapp.model.AdoptionRequestService;
+
 import jakarta.validation.Valid;
 import org.springframework.http.*;
 import org.springframework.web.bind.annotation.*;

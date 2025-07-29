@@ -1,4 +1,3 @@
-// springapp/src/main/java/com/examly/springapp/model/AdoptionRequest.java
 package com.examly.springapp.model;
 
 import jakarta.persistence.*;
@@ -7,24 +6,80 @@ import java.time.LocalDateTime;
 
 @Entity
 public class AdoptionRequest {
-    @Id @GeneratedValue(strategy=GenerationType.IDENTITY)
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
     @NotNull
     private Long petId;
 
-    @NotBlank @Size(min=2, max=100)
+    @NotBlank
+    @Size(min = 2, max = 100)
     private String applicantName;
 
-    @NotBlank @Email
+    @NotBlank
+    @Email
     private String applicantEmail;
 
     @NotBlank
     private String applicantPhone;
 
-    private String status; // Pending/Approved/Rejected
-
+    private String status;
     private LocalDateTime submissionDate;
 
-    // getters + setters...
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public Long getPetId() {
+        return petId;
+    }
+
+    public void setPetId(Long petId) {
+        this.petId = petId;
+    }
+
+    public String getApplicantName() {
+        return applicantName;
+    }
+
+    public void setApplicantName(String applicantName) {
+        this.applicantName = applicantName;
+    }
+
+    public String getApplicantEmail() {
+        return applicantEmail;
+    }
+
+    public void setApplicantEmail(String applicantEmail) {
+        this.applicantEmail = applicantEmail;
+    }
+
+    public String getApplicantPhone() {
+        return applicantPhone;
+    }
+
+    public void setApplicantPhone(String applicantPhone) {
+        this.applicantPhone = applicantPhone;
+    }
+
+    public String getStatus() {
+        return status;
+    }
+
+    public void setStatus(String status) {
+        this.status = status;
+    }
+
+    public LocalDateTime getSubmissionDate() {
+        return submissionDate;
+    }
+
+    public void setSubmissionDate(LocalDateTime submissionDate) {
+        this.submissionDate = submissionDate;
+    }
 }
