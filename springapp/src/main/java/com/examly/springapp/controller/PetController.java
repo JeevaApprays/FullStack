@@ -1,3 +1,4 @@
+// springapp/src/main/java/com/examly/springapp/controller/PetController.java
 package com.examly.springapp.controller;
 
 import com.examly.springapp.model.Pet;
@@ -10,23 +11,23 @@ import java.util.*;
 @RestController
 @RequestMapping("/api/pets")
 public class PetController {
-    private final PetService service;
-    public PetController(PetService s){ this.service = s; }
+    private final PetService svc;
+    public PetController(PetService svc){ this.svc = svc; }
 
-    @GetMapping public List<Pet> all() { return service.getAllPets(); }
+    @GetMapping
+    public List<Pet> getAll(){ return svc.getAllPets(); }
 
     @GetMapping("/{id}")
     public ResponseEntity<?> getById(@PathVariable Long id){
-        return service.getPetById(id)
-            .<ResponseEntity<?>>map(p -> ResponseEntity.ok(p))
-            .orElseGet(() ->
-                ResponseEntity.status(HttpStatus.NOT_FOUND)
-                    .body(Map.of("message","Pet with ID "+id+" not found")));
+        return svc.getPetById(id)
+            .<ResponseEntity<?>>map(ResponseEntity::ok)
+            .orElseGet(() -> ResponseEntity.status(HttpStatus.NOT_FOUND)
+                .body(Map.of("message", "Pet with ID " + id + " not found")));
     }
 
     @PostMapping
-    public ResponseEntity<?> create(@Valid @RequestBody Pet pet){
-        Pet saved = service.createPet(pet);
+    public ResponseEntity<Pet> create(@Valid @RequestBody Pet pet){
+        Pet saved = svc.createPet(pet);
         return ResponseEntity.status(HttpStatus.CREATED).body(saved);
     }
 }

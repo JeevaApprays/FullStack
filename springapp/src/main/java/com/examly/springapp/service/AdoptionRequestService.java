@@ -1,3 +1,4 @@
+// springapp/src/main/java/com/examly/springapp/service/AdoptionRequestService.java
 package com.examly.springapp.service;
 
 import com.examly.springapp.model.AdoptionRequest;
@@ -10,26 +11,30 @@ import java.util.List;
 
 @Service
 public class AdoptionRequestService {
-    private final AdoptionRequestRepository reqRepo;
+    private final AdoptionRequestRepository arRepo;
     private final PetRepository petRepo;
-    public AdoptionRequestService(AdoptionRequestRepository r, PetRepository p){
-        this.reqRepo = r; this.petRepo = p;
+
+    public AdoptionRequestService(AdoptionRequestRepository arRepo, PetRepository petRepo){
+        this.arRepo = arRepo; this.petRepo = petRepo;
     }
 
-    public AdoptionRequest createAdoptionRequest(AdoptionRequest req) {
+    public AdoptionRequest createAdoptionRequest(AdoptionRequest req){
         Pet pet = petRepo.findById(req.getPetId())
             .orElseThrow(() -> new IllegalArgumentException("Pet is not available for adoption"));
-        if (!"Available".equals(pet.getAdoptionStatus())) {
+
+        if(!"Available".equals(pet.getAdoptionStatus())){
             throw new IllegalArgumentException("Pet is not available for adoption");
         }
+
         pet.setAdoptionStatus("Pending");
         petRepo.save(pet);
+
         req.setStatus("Pending");
         req.setSubmissionDate(LocalDateTime.now());
-        return reqRepo.save(req);
+        return arRepo.save(req);
     }
 
-    public List<AdoptionRequest> getAllAdoptionRequests() {
-        return reqRepo.findAll();
+    public List<AdoptionRequest> getAllAdoptionRequests(){
+        return arRepo.findAll();
     }
 }

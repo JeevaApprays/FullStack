@@ -1,3 +1,4 @@
+// springapp/src/main/java/com/examly/springapp/model/AdoptionRequest.java
 package com.examly.springapp.model;
 
 import jakarta.persistence.*;
@@ -6,7 +7,7 @@ import java.time.LocalDateTime;
 
 @Entity
 public class AdoptionRequest {
-    @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Id @GeneratedValue(strategy=GenerationType.IDENTITY)
     private Long id;
 
     @NotNull
@@ -21,8 +22,7 @@ public class AdoptionRequest {
     @NotBlank
     private String applicantPhone;
 
-    @NotNull @Pattern(regexp="Pending|Approved|Rejected")
-    private String status;
+    private String status; // Pending/Approved/Rejected
 
     private LocalDateTime submissionDate;
 

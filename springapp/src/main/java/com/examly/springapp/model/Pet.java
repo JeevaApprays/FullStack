@@ -1,3 +1,4 @@
+// springapp/src/main/java/com/examly/springapp/model/Pet.java
 package com.examly.springapp.model;
 
 import jakarta.persistence.*;
@@ -5,10 +6,10 @@ import jakarta.validation.constraints.*;
 
 @Entity
 public class Pet {
-    @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Id @GeneratedValue(strategy=GenerationType.IDENTITY)
     private Long id;
 
-    @NotBlank @Size(min = 2, max = 50)
+    @NotBlank @Size(min=2, max=50)
     private String name;
 
     @NotBlank
@@ -18,9 +19,9 @@ public class Pet {
     private String breed;
 
     @NotNull @Min(0)
-    private Integer age;
+    private Integer age; // in months
 
-    @Size(max = 500)
+    @Size(max=500)
     private String description;
 
     private String imageUrl;
@@ -29,5 +30,4 @@ public class Pet {
     private String adoptionStatus;
 
     // getters + setters...
-    // (e.g. public Long getId() / public void setId(Long id), etc.)
 }

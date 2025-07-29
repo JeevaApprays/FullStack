@@ -1,3 +1,4 @@
+// springapp/src/main/java/com/examly/springapp/controller/AdoptionRequestController.java
 package com.examly.springapp.controller;
 
 import com.examly.springapp.model.AdoptionRequest;
@@ -10,16 +11,17 @@ import java.util.*;
 @RestController
 @RequestMapping("/api/adoption-requests")
 public class AdoptionRequestController {
-    private final AdoptionRequestService service;
-    public AdoptionRequestController(AdoptionRequestService s){ this.service = s; }
+    private final AdoptionRequestService svc;
+    public AdoptionRequestController(AdoptionRequestService svc){ this.svc = svc; }
 
     @PostMapping
     public ResponseEntity<?> create(@Valid @RequestBody AdoptionRequest req){
-        AdoptionRequest saved = service.createAdoptionRequest(req);
-        return ResponseEntity.status(HttpStatus.CREATED).body(saved);
+        AdoptionRequest created = svc.createAdoptionRequest(req);
+        return ResponseEntity.status(HttpStatus.CREATED).body(created);
     }
 
-    @GetMapping public List<AdoptionRequest> all() {
-        return service.getAllAdoptionRequests();
+    @GetMapping
+    public List<AdoptionRequest> getAll(){
+        return svc.getAllAdoptionRequests();
     }
 }
