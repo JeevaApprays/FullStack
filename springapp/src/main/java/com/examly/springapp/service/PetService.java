@@ -12,9 +12,11 @@ public class PetService {
     private final PetRepository repo;
     public PetService(PetRepository repo){ this.repo = repo; }
 
-    public List<Pet> getAllPets(){ return repo.findAll(); }
+    public List<Pet> getAllPets(){
+         return repo.findAll(); }
 
-    public Optional<Pet> getPetById(Long id){ return repo.findById(id); }
+    public Optional<Pet> getPetById(Long id){ 
+        return repo.findById(id); }
 
     public Pet createPet(Pet pet){
         // default status if null
@@ -22,5 +24,6 @@ public class PetService {
         return repo.save(pet);
     }
 
-    public Pet updatePet(Pet pet){ return repo.save(pet); }
+    public Pet updatePet(Pet pet){ 
+        return repo.save(pet); }
 }
