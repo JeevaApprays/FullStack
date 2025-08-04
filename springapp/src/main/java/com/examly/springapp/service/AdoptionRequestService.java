@@ -11,7 +11,7 @@ import java.util.List;
 
 @Service
 public class AdoptionRequestService {
-    private final AdoptionRequestRepository arRepo;
+   /* private final AdoptionRequestRepository arRepo;
     private final PetRepository petRepo;
 
     public AdoptionRequestService(AdoptionRequestRepository arRepo, PetRepository petRepo) {
@@ -37,5 +37,5 @@ public class AdoptionRequestService {
 
     public List<AdoptionRequest> getAllAdoptionRequests() {
         return arRepo.findAll();
-    }
+    }*/
 }
